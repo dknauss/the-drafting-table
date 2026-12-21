@@ -1,0 +1,24 @@
+name: Theme presets
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  presets:
+    name: theme.json presets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # The parent theme, pinned. Update the version when the sites move to a newer Ollie.
+      - name: Download Ollie 1.6.6
+        run: |
+          curl -fsSL https://downloads.wordpress.org/theme/ollie.1.6.6.zip -o "$RUNNER_TEMP/ollie.zip"
+          unzip -q "$RUNNER_TEMP/ollie.zip" -d "$RUNNER_TEMP"
+      # Presets used but not defined, invalid JSON, missing font files, and duplicate variation titles,
+      # in this theme's own files. Copied from Ollie Child Kit tools/check-presets.py.
+      - run: python3 .github/scripts/check-presets.py --theme . --parent "$RUNNER_TEMP/ollie"
