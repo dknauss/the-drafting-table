@@ -59,4 +59,4 @@ The companion plugin still provides demo content and the SEO helpers. It recogni
 
 ## Development
 
-`.wp-env.json` runs WordPress 7.1.4 with Ollie 1.6.6 from WordPress.org. `wporg:dry-run` installs the same Ollie version before installing the packaged theme. To change Ollie versions, update both, then run the overrides check.
+`.wp-env.json` runs WordPress 7.2 with Ollie 1.6.6 from WordPress.org. `wporg:dry-run` installs the same Ollie version before installing the packaged theme. To change Ollie versions, update both, then run the overrides check.
